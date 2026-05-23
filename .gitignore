@@ -3,3 +3,5 @@ data/raw/
 data/processed/
 data/annotations/
 *.zip
+__pycache__/
+*.pyc
