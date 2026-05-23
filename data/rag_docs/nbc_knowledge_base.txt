@@ -1,0 +1,82 @@
+NATIONAL BUILDING CODE OF INDIA 2016 - RELEVANT CLAUSES FOR INFRASTRUCTURE AUDIT
+
+PART 6: STRUCTURAL DESIGN
+Section 1: Loads, Forces and Effects
+
+Clause 6.1.1 - General Requirements
+All structures shall be designed to withstand dead loads, live loads, wind loads, seismic loads and other loads as specified. Any structural deficiency observed during inspection must be reported within 48 hours to the competent authority.
+
+Clause 6.1.4 - Structural Safety
+Buildings and structures showing signs of distress including cracks, spalling, or deformation exceeding permissible limits shall be immediately reported. Hairline cracks up to 0.3mm width are acceptable in non-structural elements. Cracks exceeding 0.3mm in structural members require immediate investigation.
+
+Clause 6.2.1 - Concrete Structures
+Concrete structures shall be inspected annually. Spalling of concrete cover exposing reinforcement bars constitutes a critical deficiency requiring immediate remediation. The responsible contractor shall be liable for repair costs under Section 12 of the NBC.
+
+Clause 6.2.4 - Reinforcement Protection
+Exposed reinforcement bars due to concrete cover failure must be treated within 30 days of detection. Failure to comply attracts penalties under Municipal Corporation Act Section 347. Repair methodology: clean exposed bars, apply anti-corrosion treatment, restore concrete cover to minimum 40mm.
+
+Clause 6.3.2 - Foundation and Substructure
+Waterlogging near foundation zones is classified as a high-risk condition. Standing water within 2 metres of any structural foundation must be remediated within 7 days. Responsible authority: PWD drainage division.
+
+PART 9: PLUMBING SERVICES
+Section 2: Drainage and Sanitation
+
+Clause 9.2.1 - Surface Drainage
+All public roads and pathways shall maintain adequate surface drainage. Accumulated water on road surfaces constitutes a violation of IRC:SP:16. Responsible authority must clear waterlogging within 24 hours of report. Penalty for non-compliance: Rs. 5,000 per day under Municipal Solid Waste Rules.
+
+Clause 9.2.3 - Drainage Infrastructure
+Blocked or damaged drainage infrastructure causing road waterlogging shall be repaired within 72 hours. PWD is the nodal agency for all drainage infrastructure on public roads.
+
+PART 3: DEVELOPMENT CONTROL RULES
+Section 4: Roads and Pathways
+
+Clause 3.4.1 - Road Surface Standards
+All public roads shall conform to IRC:37 standards for flexible pavement. Potholes exceeding 150mm diameter or 50mm depth constitute a violation. Responsible authority: Municipal Corporation Road Department. Remediation timeline: 48 hours for arterial roads, 7 days for internal roads.
+
+Clause 3.4.2 - Road Maintenance
+Road surface cracks covering more than 10% of carriageway area require immediate resurfacing. Alligator cracking patterns indicate base course failure requiring full reconstruction under IRC:37.
+
+Clause 3.4.5 - Footpath Standards
+Footpaths shall be maintained free of cracks, displacement, and trip hazards. Any displacement exceeding 25mm between adjacent slabs constitutes a violation. Penalty: Rs. 2,000 per day per location.
+
+CPWD SPECIFICATIONS 2019 - MAINTENANCE AND REPAIR
+
+Section 14: Concrete Repair
+14.1 Classification of Cracks
+- Class A (Minor): Width less than 0.2mm, no structural concern, cosmetic repair
+- Class B (Moderate): Width 0.2-0.5mm, monitor and seal, report to structural engineer
+- Class C (Major): Width greater than 0.5mm, immediate structural assessment required
+- Class D (Critical): Width greater than 1mm or accompanied by displacement, evacuate and emergency repair
+
+14.2 Repair Methodology for Spalling
+Step 1: Remove all loose and delaminated concrete by jack hammer or hand tools
+Step 2: Clean exposed reinforcement, remove rust with wire brush
+Step 3: Apply approved epoxy primer to reinforcement
+Step 4: Apply SBR bonding agent to prepared substrate
+Step 5: Fill with polymer modified mortar in layers not exceeding 25mm
+Step 6: Cure for minimum 28 days
+Estimated cost: Rs. 800-1200 per sq.metre depending on depth
+
+14.3 Pothole Repair Standards (IRC:116)
+- Cold mix method: Suitable for temporary repair, valid for 30 days only
+- Hot mix method: Permanent repair, required for potholes exceeding 300mm diameter
+- Procedure: Cut to regular shape, clean, prime, fill, compact, seal edges
+- Material: VG-30 bitumen with 13mm aggregate
+- Compaction: Minimum 98% of laboratory density
+
+IRC STANDARDS REFERENCE
+IRC:37 - Guidelines for Design of Flexible Pavements
+IRC:58 - Guidelines for Design of Plain Jointed Rigid Pavements
+IRC:SP:16 - Surface Drainage Design Manual
+IRC:116 - Specifications for Pothole Repairs
+
+BIS STANDARDS
+IS:456-2000 - Plain and Reinforced Concrete Code of Practice
+IS:13920 - Ductile Design of Reinforced Concrete Structures
+
+PENALTY SCHEDULE (Municipal Corporation of Delhi)
+- Minor road defect unreported: Rs. 1,000
+- Pothole not repaired within timeline: Rs. 5,000 per day
+- Exposed reinforcement not treated: Rs. 10,000 + repair cost recovery
+- Waterlogging not cleared within 24 hours: Rs. 2,500 per day
+- Structural crack in public building not reported: Rs. 25,000 + FIR under Section 304A IPC
