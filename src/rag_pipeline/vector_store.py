@@ -17,7 +17,7 @@ class VectorStore:
         self.chunks = []
         self.metadata = []
 
-    def chunk_text(self, text, chunk_size=300, overlap=50):
+    def chunk_text(self, text, chunk_size=80, overlap=20):
         words = text.split()
         chunks = []
         i = 0
