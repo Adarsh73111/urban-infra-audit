@@ -20,21 +20,21 @@
 <table>
   <tr>
     <td width="50%">
-      <img src="https://github.com/Adarsh73111/urban-infra-audit/blob/main/screenshots/Screenshot%202026-06-06%20214117.png?raw=true" alt="Upload Interface" width="100%"/>
+      <img src="https://github.com/Adarsh73111/urban-infra-audit/blob/main/screenshots/Screenshot%202026-06-06%20215459.png?raw=true" alt="Upload Interface" width="100%"/>
       <p align="center"><b>📷 Upload & Inspect</b></p>
     </td>
     <td width="50%">
-      <img src="docs/screenshots/inspection_result.png" alt="Inspection Result" width="100%"/>
+      <img src="https://github.com/Adarsh73111/urban-infra-audit/blob/main/screenshots/Screenshot%202026-06-06%20215523.png?raw=true" alt="Inspection Result" width="100%"/>
       <p align="center"><b>🔍 AI Detection Result</b></p>
     </td>
   </tr>
   <tr>
     <td width="50%">
-      <img src="docs/screenshots/violation_notice.png" alt="Violation Notice" width="100%"/>
+      <img src="https://github.com/Adarsh73111/urban-infra-audit/blob/main/screenshots/Screenshot%202026-06-06%20215523.png?raw=true" alt="Violation Notice" width="100%"/>
       <p align="center"><b>⚖️ Legal Violation Notice</b></p>
     </td>
     <td width="50%">
-      <img src="docs/screenshots/reports_tab.png" alt="Reports Dashboard" width="100%"/>
+      <img src="https://github.com/Adarsh73111/urban-infra-audit/blob/main/screenshots/Screenshot%202026-06-06%20215544.png?raw=true" alt="Reports Dashboard" width="100%"/>
       <p align="center"><b>📋 Reports Dashboard</b></p>
     </td>
   </tr>
