@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 
 DAMAGE_CLASSES = ["crack","exposed_rebar","no_damage","pothole","spalling","waterlogging"]
 NUM_CLASSES = len(DAMAGE_CLASSES)
-DEFAULT_MODEL_PATH = "models/checkpoints/best_model_v2.pth"
+DEFAULT_MODEL_PATH = "/home/ssm-user/urban-infra-audit/models/checkpoints/best_model_v2.pth"
 
 class DamageClassifier(nn.Module):
     def __init__(self, num_classes=NUM_CLASSES, pretrained=True):

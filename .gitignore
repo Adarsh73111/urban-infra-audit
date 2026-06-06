@@ -5,3 +5,6 @@ data/annotations/
 *.zip
 __pycache__/
 *.pyc
+models/checkpoints/
+src/api/best_model_v2.pth
+data/faiss_index/
