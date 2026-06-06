@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urban Infrastructure Audit System</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f1117; color: #e2e8f0; min-height: 100vh; }
+  .navbar { background: #1a1f2e; border-bottom: 1px solid #2d3748; padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-size: 1.2rem; font-weight: 600; color: #63b3ed; }
+  .logo span { color: #e2e8f0; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-link { color: #a0aec0; cursor: pointer; padding: 0.5rem; border-radius: 6px; transition: all 0.2s; font-size: 0.9rem; }
+  .nav-link:hover, .nav-link.active { color: #63b3ed; background: #2d3748; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+  .page { display: none; }
+  .page.active { display: block; }
+  .card { background: #1a1f2e; border: 1px solid #2d3748; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .card-title { font-size: 1rem; font-weight: 600; color: #63b3ed; margin-bottom: 1rem; }
+  .upload-zone { border: 2px dashed #4a5568; border-radius: 12px; padding: 3rem; text-align: center; cursor: pointer; transition: all 0.2s; }
+  .upload-zone:hover, .upload-zone.dragover { border-color: #63b3ed; background: #1e2a3a; }
+  .upload-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .upload-text { color: #a0aec0; font-size: 0.95rem; }
+  .btn { padding: 0.75rem 1.5rem; border-radius: 8px; border: none; cursor: pointer; font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
+  .btn-primary { background: #3182ce; color: white; }
+  .btn-primary:hover { background: #2b6cb0; }
+  .btn-primary:disabled { background: #4a5568; cursor: not-allowed; }
+  .input-group { margin-bottom: 1rem; }
+  .input-group label { display: block; font-size: 0.85rem; color: #a0aec0; margin-bottom: 0.4rem; }
+  .input-group input { width: 100%; padding: 0.6rem 0.9rem; background: #2d3748; border: 1px solid #4a5568; border-radius: 8px; color: #e2e8f0; font-size: 0.9rem; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .result-section { margin-top: 1.5rem; }
+  .badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 500; }
+  .badge-red { background: #742a2a; color: #fc8181; }
+  .badge-orange { background: #7b341e; color: #f6ad55; }
+  .badge-green { background: #1c4532; color: #68d391; }
+  .badge-blue { background: #1a365d; color: #63b3ed; }
+  .severity-bar { height: 8px; border-radius: 4px; background: #2d3748; margin-top: 0.5rem; }
+  .severity-fill { height: 100%; border-radius: 4px; transition: width 0.5s; }
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+  .stat-card { background: #2d3748; border-radius: 10px; padding: 1.2rem; text-align: center; }
+  .stat-val { font-size: 2rem; font-weight: 700; color: #63b3ed; }
+  .stat-label { font-size: 0.8rem; color: #a0aec0; margin-top: 0.3rem; }
+  .inspection-row { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem; background: #2d3748; border-radius: 8px; margin-bottom: 0.6rem; }
+  .loading { display: none; text-align: center; padding: 2rem; color: #63b3ed; }
+  .spinner { display: inline-block; width: 30px; height: 30px; border: 3px solid #2d3748; border-top-color: #63b3ed; border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .preview-img { max-width: 100%; max-height: 250px; border-radius: 8px; margin-bottom: 1rem; }
+  .prob-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; font-size: 0.85rem; }
+  .prob-label { width: 110px; color: #a0aec0; }
+  .prob-bar-wrap { flex: 1; background: #2d3748; border-radius: 4px; height: 8px; }
+  .prob-bar { height: 8px; border-radius: 4px; background: #3182ce; transition: width 0.5s; }
+  .prob-val { width: 45px; text-align: right; color: #e2e8f0; }
+  .alert { padding: 1rem; border-radius: 8px; margin-bottom: 1rem; font-size: 0.9rem; }
+  .alert-error { background: #742a2a33; border: 1px solid #742a2a; color: #fc8181; }
+  .alert-success { background: #1c453233; border: 1px solid #1c4532; color: #68d391; }
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="logo">Urban <span>Infra Audit</span></div>
+  <div class="nav-links">
+    <div class="nav-link active" onclick="showPage('inspect')">🔍 Inspect</div>
+    <div class="nav-link" onclick="showPage('reports')">📋 Reports</div>
+    <div class="nav-link" onclick="showPage('analytics')">📊 Analytics</div>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- INSPECT PAGE -->
+  <div class="page active" id="page-inspect">
+    <div class="card">
+      <div class="card-title">Upload Infrastructure Image</div>
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()"
+           ondragover="event.preventDefault();this.classList.add('dragover')"
+           ondragleave="this.classList.remove('dragover')"
+           ondrop="handleDrop(event)">
+        <div class="upload-icon">📷</div>
+        <div class="upload-text">Click to upload or drag & drop<br>JPG, PNG supported</div>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleFile(this.files[0])">
+      <img id="previewImg" class="preview-img" style="display:none;margin-top:1rem">
+      <div class="grid-2" style="margin-top:1rem">
+        <div class="input-group">
+          <label>Location</label>
+          <input type="text" id="location" placeholder="e.g. Rohini Sector 7" value="Delhi">
+        </div>
+        <div class="input-group">
+          <label>Ward</label>
+          <input type="text" id="ward" placeholder="e.g. Ward 42" value="Ward 42">
+        </div>
+      </div>
+      <button class="btn btn-primary" id="inspectBtn" onclick="runInspection()" disabled>Run Inspection</button>
+    </div>
+
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <div style="margin-top:1rem;color:#a0aec0">Analyzing image...</div>
+    </div>
+
+    <div id="resultSection" style="display:none">
+      <div class="card">
+        <div class="card-title">Inspection Result</div>
+        <div id="alertBox"></div>
+        <div class="grid-2">
+          <div>
+            <div style="font-size:0.85rem;color:#a0aec0;margin-bottom:0.4rem">Damage Type</div>
+            <div id="damageClass" style="font-size:1.4rem;font-weight:600"></div>
+            <div id="priorityBadge" style="margin-top:0.5rem"></div>
+          </div>
+          <div>
+            <div style="font-size:0.85rem;color:#a0aec0;margin-bottom:0.4rem">Severity</div>
+            <div id="severityText" style="font-size:1.4rem;font-weight:600"></div>
+            <div class="severity-bar"><div class="severity-fill" id="severityFill"></div></div>
+          </div>
+        </div>
+        <div style="margin-top:1.2rem">
+          <div style="font-size:0.85rem;color:#a0aec0;margin-bottom:0.75rem">Class Probabilities</div>
+          <div id="probBars"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Violation Notice</div>
+        <div id="violationNotice"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORTS PAGE -->
+  <div class="page" id="page-reports">
+    <div class="card">
+      <div class="card-title">Recent Inspections</div>
+      <div id="reportsList"><div style="color:#a0aec0;text-align:center;padding:2rem">Run inspections to see reports here</div></div>
+    </div>
+  </div>
+
+  <!-- ANALYTICS PAGE -->
+  <div class="page" id="page-analytics">
+    <div class="stat-grid" id="statsGrid">
+      <div class="stat-card"><div class="stat-val" id="totalInsp">0</div><div class="stat-label">Total Inspections</div></div>
+      <div class="stat-card"><div class="stat-val" id="highPriority">0</div><div class="stat-label">High Priority</div></div>
+      <div class="stat-card"><div class="stat-val" id="avgSeverity">-</div><div class="stat-label">Avg Severity</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Damage Distribution</div>
+      <canvas id="damageChart" height="200"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-title">Priority Breakdown</div>
+      <canvas id="priorityChart" height="200"></canvas>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const API = 'http://3.110.56.212:8000';
+let currentFile = null;
+let inspections = JSON.parse(localStorage.getItem('inspections') || '[]');
+let damageChart = null, priorityChart = null;
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  event.target.classList.add('active');
+  if (name === 'analytics') renderAnalytics();
+  if (name === 'reports') renderReports();
+}
+
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('uploadZone').classList.remove('dragover');
+  handleFile(e.dataTransfer.files[0]);
+}
+
+function handleFile(file) {
+  if (!file) return;
+  currentFile = file;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = document.getElementById('previewImg');
+    img.src = e.target.result;
+    img.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+  document.getElementById('inspectBtn').disabled = false;
+  document.getElementById('resultSection').style.display = 'none';
+}
+
+async function runInspection() {
+  if (!currentFile) return;
+  document.getElementById('loading').style.display = 'block';
+  document.getElementById('resultSection').style.display = 'none';
+  document.getElementById('inspectBtn').disabled = true;
+
+  const fd = new FormData();
+  fd.append('file', currentFile);
+  fd.append('location', document.getElementById('location').value || 'Delhi');
+  fd.append('ward', document.getElementById('ward').value || 'Ward 42');
+
+  try {
+    const res = await fetch(API + '/inspect', { method: 'POST', body: fd });
+    if (!res.ok) throw new Error('API error: ' + res.status);
+    const data = await res.json();
+    renderResult(data);
+    inspections.unshift(data);
+    localStorage.setItem('inspections', JSON.stringify(inspections.slice(0, 50)));
+  } catch(e) {
+    document.getElementById('alertBox').innerHTML = `<div class="alert alert-error">Error: ${e.message}. Make sure the API is running on port 8000.</div>`;
+    document.getElementById('resultSection').style.display = 'block';
+  } finally {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('inspectBtn').disabled = false;
+  }
+}
+
+function renderResult(data) {
+  const cv = data.cv_result;
+  const vn = data.violation_notice;
+  const cls = cv.classification;
+  const sev = cv.severity;
+
+  const priorityColors = { HIGH: 'badge-red', MEDIUM: 'badge-orange', LOW: 'badge-green' };
+  document.getElementById('damageClass').textContent = cls.damage_class.replace('_', ' ').toUpperCase();
+  document.getElementById('priorityBadge').innerHTML = `<span class="badge ${priorityColors[cv.priority] || 'badge-blue'}">${cv.priority} PRIORITY</span>`;
+  document.getElementById('severityText').textContent = `${sev.score}/5 — ${sev.label}`;
+
+  const fill = document.getElementById('severityFill');
+  const colors = ['#68d391','#f6e05e','#f6ad55','#fc8181','#e53e3e'];
+  fill.style.width = (sev.score / 5 * 100) + '%';
+  fill.style.background = colors[sev.score - 1] || '#63b3ed';
+
+  const probs = cls.all_probabilities;
+  const sorted = Object.entries(probs).sort((a,b) => b[1]-a[1]);
+  document.getElementById('probBars').innerHTML = sorted.map(([k,v]) => `
+    <div class="prob-row">
+      <div class="prob-label">${k.replace('_',' ')}</div>
+      <div class="prob-bar-wrap"><div class="prob-bar" style="width:${v*100}%"></div></div>
+      <div class="prob-val">${(v*100).toFixed(1)}%</div>
+    </div>`).join('');
+
+  let noticeHtml = '';
+  if (vn.violation_detected) {
+    const lb = vn.legal_basis || {};
+    noticeHtml = `
+      <div class="alert alert-error" style="margin-bottom:1rem">⚠️ Infrastructure violation detected</div>
+      <div class="grid-2">
+        <div><div style="font-size:0.8rem;color:#a0aec0">Applicable Clause</div><div style="margin-top:0.3rem;font-weight:500">${lb.applicable_clause||'N/A'}</div></div>
+        <div><div style="font-size:0.8rem;color:#a0aec0">Responsible Authority</div><div style="margin-top:0.3rem;font-weight:500">${lb.responsible_authority||'N/A'}</div></div>
+        <div style="margin-top:0.8rem"><div style="font-size:0.8rem;color:#a0aec0">Timeline</div><div style="margin-top:0.3rem;font-weight:500">${lb.remediation_timeline||'N/A'}</div></div>
+        <div style="margin-top:0.8rem"><div style="font-size:0.8rem;color:#a0aec0">Penalty</div><div style="margin-top:0.3rem;font-weight:500;color:#fc8181">${lb.penalty_if_delayed||'N/A'}</div></div>
+      </div>
+      <div style="margin-top:1rem;padding:0.75rem;background:#2d3748;border-radius:8px;font-size:0.85rem">
+        <div style="color:#a0aec0;margin-bottom:0.4rem">Recommended Action</div>
+        <div>${vn.recommended_action||'N/A'}</div>
+      </div>
+      <div style="margin-top:0.75rem;font-size:0.8rem;color:#a0aec0">Compliance deadline: ${vn.compliance_deadline||'N/A'}</div>`;
+  } else {
+    noticeHtml = `<div class="alert alert-success">✅ No infrastructure violation detected</div>`;
+  }
+  document.getElementById('violationNotice').innerHTML = noticeHtml;
+  document.getElementById('alertBox').innerHTML = '';
+  document.getElementById('resultSection').style.display = 'block';
+}
+
+function renderReports() {
+  if (!inspections.length) return;
+  const priorityColors = { HIGH: 'badge-red', MEDIUM: 'badge-orange', LOW: 'badge-green' };
+  document.getElementById('reportsList').innerHTML = inspections.map(d => `
+    <div class="inspection-row">
+      <div>
+        <div style="font-weight:500">${d.cv_result.image_name}</div>
+        <div style="font-size:0.8rem;color:#a0aec0">${d.location} · ${new Date(d.timestamp).toLocaleString()}</div>
+      </div>
+      <div style="display:flex;gap:0.75rem;align-items:center">
+        <span class="badge badge-blue">${d.cv_result.classification.damage_class.replace('_',' ')}</span>
+        <span class="badge ${priorityColors[d.cv_result.priority]||'badge-blue'}">${d.cv_result.priority}</span>
+        <span style="font-size:0.85rem;color:#a0aec0">Sev ${d.cv_result.severity.score}/5</span>
+      </div>
+    </div>`).join('');
+}
+
+function renderAnalytics() {
+  if (!inspections.length) return;
+  document.getElementById('totalInsp').textContent = inspections.length;
+  document.getElementById('highPriority').textContent = inspections.filter(i => i.cv_result.priority === 'HIGH').length;
+  const avgSev = inspections.reduce((s,i) => s + i.cv_result.severity.score, 0) / inspections.length;
+  document.getElementById('avgSeverity').textContent = avgSev.toFixed(1);
+
+  const classCounts = {};
+  inspections.forEach(i => {
+    const c = i.cv_result.classification.damage_class;
+    classCounts[c] = (classCounts[c] || 0) + 1;
+  });
+
+  if (damageChart) damageChart.destroy();
+  damageChart = new Chart(document.getElementById('damageChart'), {
+    type: 'bar',
+    data: {
+      labels: Object.keys(classCounts).map(k => k.replace('_',' ')),
+      datasets: [{ label: 'Count', data: Object.values(classCounts), backgroundColor: '#3182ce' }]
+    },
+    options: { plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#a0aec0' } }, y: { ticks: { color: '#a0aec0' } } } }
+  });
+
+  const pCounts = { HIGH: 0, MEDIUM: 0, LOW: 0 };
+  inspections.forEach(i => pCounts[i.cv_result.priority]++);
+  if (priorityChart) priorityChart.destroy();
+  priorityChart = new Chart(document.getElementById('priorityChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['High', 'Medium', 'Low'],
+      datasets: [{ data: [pCounts.HIGH, pCounts.MEDIUM, pCounts.LOW], backgroundColor: ['#e53e3e','#f6ad55','#68d391'] }]
+    },
+    options: { plugins: { legend: { labels: { color: '#e2e8f0' } } } }
+  });
+}
+</script>
+</body>
+</html>
