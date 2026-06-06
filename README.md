@@ -385,6 +385,13 @@ Contributions are welcome. Areas that need the most help:
 
 <div align="center">
 <br>
+<i>⚠️ This is a portfolio/research project. Before production deployment, update all dependencies to their latest versions and conduct a full security audit.</i>
+<br><br>
+  
+</div>
+
+<div align="center">
+<br>
 <i>Built to make Indian cities safer, one inspection at a time. 🇮🇳</i>
 <br><br>
 
