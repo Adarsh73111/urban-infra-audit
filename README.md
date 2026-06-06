@@ -20,7 +20,7 @@
 <table>
   <tr>
     <td width="50%">
-      <img src="docs/screenshots/inspect_upload.png" alt="Upload Interface" width="100%"/>
+      <img src="https://github.com/Adarsh73111/urban-infra-audit/blob/main/screenshots/Screenshot%202026-06-06%20213528.png?raw=true" alt="Upload Interface" width="100%"/>
       <p align="center"><b>📷 Upload & Inspect</b></p>
     </td>
     <td width="50%">
